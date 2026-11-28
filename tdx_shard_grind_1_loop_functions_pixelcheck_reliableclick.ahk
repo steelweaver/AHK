@@ -33,35 +33,62 @@ exitapp
 start(){
 
 
-	;msgbox ,,, start,1
-	tooltip, %a_linenumber% , 0,0
+	
+	;msgbox , , , start , 1
+	tooltip , %a_linenumber% , 0 , 0
 
-	IfwinnotExist, ahk_exe RobloxPlayerBeta.exe
+	IfwinnotExist , ahk_exe RobloxPlayerBeta.exe
 	{
 		;run , C:\Users\0001\AppData\Local\Roblox\Versions\version-5a21b87bbc2641cf\RobloxPlayerBeta.exe
 		;run , C:\Users\0001\AppData\Local\Roblox\Versions\version-4ea8e85481e34f46\RobloxPlayerBeta.exe
-		run , roblox-player:1+launchmode:app
-		
-		msgbox ,,, %A_ThisFunc% %a_linenumber% %clipboard%,1
-		winwait , ahk_exe RobloxPlayerBeta.exe, , 60
-		IfwinnotExist, ahk_exe RobloxPlayerBeta.exe
-		{
-			Loop, Files, %A_AppData%\..\Local\Roblox\Versions\RobloxPlayerBeta.exe, R
-			{
-				RobloxPath := A_LoopFileFullPath
-				break
-			}
+		;run , roblox-player:1+launchmode:app
+	
+; Grab a fixed list of all matching window handles (HWNDs)
+WinGet , WindowList , List , | Play on Roblox ahk_class Chrome_WidgetWin_1
 
-			if (RobloxPath != "")
-				run , roblox-player:1+launchmode:app ; Run, "%RobloxPath%"
-			else
-			{
-				MsgBox,,, RobloxPlayerBeta.exe was not found ,10 
-				run , roblox-player:1+launchmode:app
-			}
-		}
-		msgbox ,,, %A_ThisFunc% %a_linenumber% %clipboard%,1
-		winwait , ahk_exe RobloxPlayerBeta.exe, , 60
+Loop , %WindowList%
+{
+ hwnd := WindowList%A_Index%
+ 
+ ; Try to close gracefully first (wait up to 2 seconds)
+ WinClose , ahk_id %hwnd%
+ WinWaitClose , ahk_id %hwnd% , , 2
+ 
+ ; If the window still exists , force-kill it
+ if WinExist("ahk_id " hwnd)
+ {
+ WinKill , ahk_id %hwnd%
+ }
+}
+
+	Run , msedge.exe --app=https://www.roblox.com/games/9503261072/Tower-Defense-X-BETA
+
+		winwait , | Play on Roblox ahk_class Chrome_WidgetWin_1
+		winactivate , | Play on Roblox ahk_class Chrome_WidgetWin_1
+
+loop , 10
+{
+
+msgbox , , , checking for blue play button %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+sleep 5000
+	mousemove 300 , 700
+	PixelGetColor , Pcolor , 300 , 700 , RGB ;
+	clipboard = %Pcolor%
+		checkRGB := 0x325BF1
+	PixelSearch , pixelX , pixelY , 300 , 700 , 309 , 709 , 0x325BF1 , 1 , fast RGB ; blue play button
+	if Errorlevel = 0 ; pixel is found
+	{
+				mouseclick , left , %pixelX% , %pixelY%
+				MuseReliableClick( %pixelX% , %pixelY%)
+				winwait , ahk_exe RobloxPlayerBeta.exe , , 10
+				IfwinExist , ahk_exe RobloxPlayerBeta.exe
+					break
+	}
+}
+
+MuseReliableClick( %pixelX% , %pixelY%)
+		msgbox , , , %A_ThisFunc% %a_linenumber% %clipboard% , 1
+		winwait , ahk_exe RobloxPlayerBeta.exe , , 60
 
 		IfwinnotExist, ahk_exe RobloxPlayerBeta.exe
 		{
@@ -355,13 +382,19 @@ if ( checkpixel( checkx := 41 , checky := 108 , checkRGB := 0xF4F5F8 ))  ; home 
 if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) ; inventory backpack
 {
   
-	PixelSearch , pixelX , pixelY , 1000 ,  145  ,  1800 , 150 , 0xD8ED00 , 0 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
+  	PixelSearch , pixelX , pixelY , 1000 ,  150  ,  1800 , 159 , 0x88C700 , 1 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
+	if Errorlevel = 0 ; pixel is found
+	{
+		MuseReliableClick(checkx, checky)
+	} 
+
+	PixelSearch , pixelX , pixelY , 1000 ,  150  ,  1800 , 159 , 0xD8ED00 , 1 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
 	if Errorlevel = 0 ; pixel is found
 	{
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
 	}
 
-	PixelSearch , pixelX , pixelY , 1000 ,  175  ,  1800 , 180 , 0xADDA00 , 0 , fast RGB  ; close other player box
+	PixelSearch , pixelX , pixelY , 1000 ,  175  ,  1800 , 180 , 0xADDA00 , 1 , fast RGB  ; close other player box
 	if Errorlevel = 0 ; pixel is found
 	{
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
@@ -686,9 +719,95 @@ if ( checkpixel( checkx := 872 , checky := 1534 , checkRGB := 0xB4FF00 )) ; spee
 		} 
 	} 
 
+
+			
 }
 
 
+mousemove, 1078 , 707 
+sleep 500
+if ( checkpixel( checkx := 1078 , checky := 707 , checkRGB := 0x1ACC00 )) ; buy green
+{
+	MuseReliableClick(checkx, checky)
+	sleep 2000
+} 
+
+mousemove, 769 , 636
+sleep 1000
+if ( checkpixel( checkx := 769 , checky := 636 , checkRGB := 0x3F69FF )) ; buy blue
+{
+	;MuseReliableClick(checkx, checky)
+	msgbox ,,, kill, 1
+	
+	WinGet , WindowList , List , Roblox
+
+			Loop , %WindowList%
+			{
+			 hwnd := WindowList%A_Index%
+			 
+			 ; Try to close gracefully first (wait up to 2 seconds)
+			 WinClose , ahk_id %hwnd%
+			 WinWaitClose , ahk_id %hwnd% , , 2
+			 
+			 ; If the window still exists , force-kill it
+			 if WinExist("ahk_id " hwnd)
+			 {
+			 WinKill , ahk_id %hwnd%
+			 }
+			}
+
+
+								reload
+} 
+
+PixelSearch , pixelX , pixelY , 1070 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fast RGB ; end of battle popup
+			if Errorlevel = 0 ; pixel is found
+			{
+				mousemove,   %pixelx% , %pixely%
+				PixelGetColor , Pcolor ,%pixelx% , %pixely% , RGB ;
+				fileappend , pixelx %pixelx% pixely %pixely% Pcolor %Pcolor%`n , %a_scriptdir%\checkcolor.log
+
+			;msgbox , , , found  end of battle popup %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+	
+				PixelSearch , pixelX , pixelY , 1071 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fast RGB ; end of battle popup
+				if Errorlevel = 0 ; pixel is found
+				{
+				mousemove,  %pixelx% , %pixely%
+			
+					;msgbox , , , found  end of battle popup %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+	
+					
+					PixelSearch , pixelX , pixelY , 1072 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fast RGB ; end of battle popup
+					if Errorlevel = 0 ; pixel is found
+					{
+					mousemove,  %pixelx% , %pixely%
+					
+					;msgbox , , , found  end of battle popup %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+	
+					
+						PixelSearch , pixelX , pixelY , 1073 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fast RGB ; end of battle popup
+						if Errorlevel = 0 ; pixel is found
+						{
+						mousemove,  %pixelx% , %pixely%
+		
+					;msgbox , , , found  end of battle popup %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+	
+							MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
+								loop, 100
+								{
+									Process, Close, ahk_exe RobloxPlayerBeta.exe
+									Process, Exist, ahk_exe RobloxPlayerBeta.exe
+									if errorlevel = 0
+										break
+									sleep 100
+								}
+								reload
+						}
+					}
+				}
+			}
+
+			
 send {esc}
 fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 reload
