@@ -174,6 +174,37 @@ inroblox(){
 	winactivate, ahk_exe RobloxPlayerBeta.exe
 	winwaitactive, ahk_exe RobloxPlayerBeta.exe
 	
+	rotatemap()
+	;gosub endscript
+	/*
+;close right should not find red
+if ( checkpixel( checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC )) ; 
+{
+	MuseReliableClick(checkx, checky)
+} 
+
+ checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC (PixelRGB) ; 0xCC91AC (PixelBGR) relative 
+ 	1034 , 589 	Screen 
+ 1042 , 589 ;  client 
+ wintitle Roblox 
+ VarWin: 0x50a2a VarControl:
+ 
+
+;close top should not find red 
+if ( checkpixel( checkx := 919 , checky := 510 , checkRGB := 0xC3B7DF )) ; 
+{
+	MuseReliableClick(checkx, checky)
+} 
+
+ checkx := 919 , checky := 510 , checkRGB := 0xC3B7DF (PixelRGB) ; 0xDFB7C3 (PixelBGR) relative 
+ 	911 , 510 	Screen 
+ 919 , 510 ;  client 
+ wintitle Roblox 
+ VarWin: 0x50a2a VarControl:
+*/
+
+
+
 /*
 
 checkRGB := 0x27120E
@@ -232,6 +263,26 @@ if ( checkpixel( checkx := 1824 , checky := 606 , checkRGB := 0x153400 )) ; in b
 	yesinbattle()
 } 
 
+if ( checkpixel( checkx := 1175 , checky := 68 , checkRGB := 0x212227 ))   ; search bar exist
+{
+	loadTDX()	
+}
+	
+if ( checkpixel( checkx := 1014 , checky := 54 , checkRGB := 0xEDEEF1 ))  ; search bar exist
+{
+	loadTDX()	
+} 
+ 
+if ( checkpixel( checkx := 45 , checky := 113 , checkRGB := 0x20222A )) ; 
+{
+	loadTDX()	
+} 
+
+if ( checkpixel( checkx := 588 , checky := 56 , checkRGB := 0xEDEEF1 )) ; 
+{
+	loadTDX()	
+} 
+	
 if ( checkpixel( checkx := 231 , checky := 448 , checkRGB := 0x5A7F00 )) ; grayed inventory backpack
 {
 
@@ -253,25 +304,36 @@ if ( checkpixel( checkx := 1879 , checky := 449 , checkRGB := 0x243300 )) ; deep
 
 if ( checkpixel( checkx := 1887 , checky := 475 , checkRGB := 0x2A160D )) ; grayed speed control
 {
-	send {esc}
+	send {esc} ;l MuseReliableClick(checkx, checky)
 } 
  
  
+if ( checkpixel( checkx := 753 , checky := 945 , checkRGB := 0x541313 )) ; grayed red VIP 
+{
+	send {esc} ; MuseReliableClick(checkx, checky)
+} 
+
+ 
 if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 {
-mousemove,  862 , 885 ;  ready 
+	mousemove,  862 , 885 ;  ready 
 	loop, 5
 	{
 		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		{
 			send {w down}{e down}
 			
+			if ( checkpixel( checkx := 861 , checky := 876 , checkRGB := 0x6A8C12 )) ; 
+			{
+				MuseReliableClick(checkx, checky)
+			} 
+ 
 			if ( checkpixel( checkx := 863 , checky := 875 , checkRGB := 0x627D1B )) ; 
 			{
 				MuseReliableClick(checkx, checky)
 			}
 
-			PixelSearch , pixelX , pixelY , 860 ,  870  ,  870 , 880 , 0x627D1B , 1 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
+			PixelSearch , pixelX , pixelY , 860 ,  870  ,  869 , 879 , 0x6A8C12 , 2 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
 			if Errorlevel = 0 ; pixel is found
 			{
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
@@ -282,17 +344,23 @@ mousemove,  862 , 885 ;  ready
 				MuseReliableClick(checkx, checky)
 			} 
 
-			PixelSearch , pixelX , pixelY , 860 ,  880  ,  870 , 890 , 0x537208 , 1 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
+			PixelSearch , pixelX , pixelY , 860 ,  870  ,  869 , 879 , 0x627D1B , 2 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
 			if Errorlevel = 0 ; pixel is found
 			{
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
 			}
+			
+			if ( checkpixel( checkx := 872 , checky := 896 , checkRGB := 0xCAFEA6 )) ; 
+			{
+				break
+			} 
+
 			send {s up}{w up}{e up}w
 		}
 		else
 			break
 	}
-	loop, 5
+	loop, 10
 	{
 		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		{
@@ -322,13 +390,18 @@ mousemove,  862 , 885 ;  ready
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
 			}
 			
+			if ( checkpixel( checkx := 872 , checky := 896 , checkRGB := 0xCAFEA6 )) ; 
+			{
+				break
+			} 
+
 			send {s up}{w up}{e up}w
 		}
 		else
 			break
 	}
 	
-	if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
+	;if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		send {esc}r{enter}
 } 
 
@@ -400,6 +473,12 @@ if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) ; inven
 				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
 	}
 
+	PixelSearch , pixelX , pixelY , 1000 ,  180  ,  1800 , 1898 , 0x242624 , 1 , fast RGB  ; close other player box
+	if Errorlevel = 0 ; pixel is found
+	{
+		MuseReliableClick(checkx, checky)
+	} 
+
 /*
  if ( checkpixel( checkx := 1331 , checky := 178 , checkRGB := 0xADDA00 )) ; close other player box
 	{
@@ -432,10 +511,18 @@ if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) ; inven
 		}
 	}
 
+loop, 3
+{
 	if ( checkpixel( checkx := 752 , checky := 854 , checkRGB := 0x6AAB01 ))  ; play solo
 	{ 
 		MuseReliableClick(checkx, checky) 
 	}
+
+	if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) ; inventory backpack
+	{ 
+		MuseReliableClick(checkx, checky) 
+	}
+}
 
 	if ( checkpixel( checkx := 742 , checky := 839 , checkRGB := 0x141C04 )) ; grayed play solo
 	{
@@ -528,7 +615,7 @@ mousemove,  1088 ,  481
 
 if ( checkpixel( checkx := 870 , checky := 846 , checkRGB := 0x4E4E4E )) ;  gray ready gray
 {
-send {s up}{w up}{e up}w
+	send {s up}{w up}{e up}w
 	send {esc}r{enter}
 	MuseReliableClick(checkx, checky)
 	
@@ -540,7 +627,8 @@ send {s up}{w up}{e up}w
 	
 	if ( checkpixel( checkx := 520 , checky := 719 , checkRGB := 0xCE4659 )) ; vote casual
 	{
-	send {s up}{w up}{e up}w
+		send {s up}{w up}{e up}w
+		send {esc}r{enter}
 		MuseReliableClick(checkx, checky)
 	} 
 
@@ -552,7 +640,8 @@ send {s up}{w up}{e up}w
 
 if ( checkpixel( checkx := 1865 , checky := 471 , checkRGB := 0x284A00 ))  ; grayed speed control if ( checkpixel( checkx := 1865 , checky := 475 , checkRGB := 0x2A160D )) ; grayed speed control
 {
-send {s up}{w up}{e up}w
+	send {s up}{w up}{e up}w
+	send {esc}r{enter}
 	MuseReliableClick(520, 719)  ; casual
 	;MuseReliableClick(1052, 705) ; hard
 
@@ -606,7 +695,7 @@ if ( checkpixel( checkx := 1887 , checky := 475 , checkRGB := 0x2A160D )) ; gray
 
 if ( checkpixel( checkx := 1075 , checky := 846 , checkRGB := 0x4D4D4D )) ; gray ready gray
 {
-send {s up}{w up}{e up}w
+	send {s up}{w up}{e up}w
 	send {esc}r{enter}
 	MuseReliableClick(900, 711) ; hard
 	MuseReliableClick(900, 711) ; hard
@@ -615,7 +704,8 @@ send {s up}{w up}{e up}w
 
 	if ( checkpixel( checkx := 520 , checky := 719 , checkRGB := 0xCE4659 )) ; vote casual
 	{
-		send {s up}{w up}{e up}ww
+		send {s up}{w up}{e up}w
+		send {esc}r{enter}
 		MuseReliableClick(checkx, checky)
 	} 
 	
@@ -1087,6 +1177,19 @@ checky = 161
 										msgbox ,,, %A_ThisFunc% %a_linenumber% found home button testx = 41 testy = 108 testcolor = 0xF7F7F8 ,1
 										return
 									}
+if ( checkpixel( checkx := 975 , checky := 590 , checkRGB := 0x22D7FF )) ; disable slow speed
+{
+	checkx := 975 
+	checky := 644
+	MuseReliableClick(checkx, checky)
+} 
+ 
+if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; close speed control
+{
+	MuseReliableClick(checkx, checky)
+} 
+
+ 
 								/*
 									PixelSearch , pixelX , pixelY , 182 ,  695  ,  182 , 805 , 0xEEFFF5 , 1 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
 									if Errorlevel = 0 ; pixel is found
@@ -1204,13 +1307,11 @@ randnum := 1
 								if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
 									return
 
-								if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) ; inventory backpack
-								{
+								if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) { ; inventory backpack						
 									break
-								}					
+								}
 									
-								if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
-								{
+								if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) { ; red VIP
 									break
 								}					
 
@@ -1817,6 +1918,78 @@ quickcheckpixel(testx , testy, testcolor){
 										return false
 }
 
+
+loadTDX(){
+
+msgbox , , , %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+
+	WinGet , WindowList , List , | Play on Roblox ahk_class Chrome_WidgetWin_1
+
+	Loop , %WindowList%
+	{
+		 hwnd := WindowList%A_Index%
+		 
+		 ; Try to close gracefully first (wait up to 2 seconds)
+		 WinClose , ahk_id %hwnd%
+		 WinWaitClose , ahk_id %hwnd% , , 2
+		 
+		 ; If the window still exists , force-kill it
+		 if WinExist("ahk_id " hwnd)
+		 {
+			WinKill , ahk_id %hwnd%
+		 }
+	}
+
+	Run , msedge.exe --app=https://www.roblox.com/games/9503261072/Tower-Defense-X-BETA
+
+	winwait , | Play on Roblox ahk_class Chrome_WidgetWin_1
+	winactivate , | Play on Roblox ahk_class Chrome_WidgetWin_1
+
+	loop , 10
+	{
+
+		msgbox , , , checking for blue play button %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+		sleep 5000
+		mousemove 300 , 700
+		PixelGetColor , Pcolor , 300 , 700 , RGB ;
+		clipboard = %Pcolor%
+			checkRGB := 0x325BF1
+		PixelSearch , pixelX , pixelY , 300 , 700 , 309 , 709 , 0x325BF1 , 1 , fast RGB ; blue play button
+		if Errorlevel = 0 ; pixel is found
+		{
+			mouseclick , left , %pixelX% , %pixelY%
+			MuseReliableClick( %pixelX% , %pixelY%)
+			winwait , ahk_exe RobloxPlayerBeta.exe , , 10
+			IfwinExist , ahk_exe RobloxPlayerBeta.exe
+				break
+		}
+	}
+
+	MuseReliableClick( %pixelX% , %pixelY%)
+		msgbox , , , %A_ThisFunc% %a_linenumber% %clipboard% , 1
+		winwait , ahk_exe RobloxPlayerBeta.exe , , 60
+
+	IfwinnotExist, ahk_exe RobloxPlayerBeta.exe
+	{
+		loop, 100
+		{
+			Process, Close, ahk_exe RobloxPlayerBeta.exe
+			Process, Exist, ahk_exe RobloxPlayerBeta.exe
+			if errorlevel = 0
+				break
+			sleep 100
+		}
+	}
+	fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+	reload
+
+
+return
+}
+
+
+
+
 returntolobby(){
 
 if ( checkpixel( checkx := 957 , checky := 780 , checkRGB := 0xDDFFC8 )) ; return to lobby
@@ -2021,6 +2194,95 @@ MuseReliableClick(x, y, button:="Left", count:=1, speed:=0, downOrUp:="", relati
 
 
 rotatemap(){
+	
+	mousemove, 500, 1000
+	send q
+	mousemove, 300, 300
+	send q	
+	
+loop, 2
+	{	
+		SetMouseDelay, 20
+		if WinActive("ahk_exe RobloxPlayerBeta.exe")
+			MouseClickDrag, Right, 1601, 249, 1601 , 549, 2 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+		if WinActive("ahk_exe RobloxPlayerBeta.exe") 
+			send {Wheeldown 15} ;max zoom out 
+		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
+			;send {Wheeldown 30} ;max zoom out 
+		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
+			;send {Wheelup 10} ; specific zoom in
+	}
+	
+	mousemove, 500, 1000
+	send q
+	mousemove, 300, 300
+	send 3
+	mousemove, 300, 300
+	
+			tooltip, %a_index% ,0,0
+		; (( checkpixel( checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC )) ; ;close right should not find red
+		PixelSearch , pixelX , pixelY , 840 , 501 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
+			if Errorlevel = 0 ; pixel is found
+			{
+				;msgbox , , , checking for close right should not find red %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+			
+				
+				Loop, 100
+				{
+					send {left}
+					/*PixelSearch , pixelX , pixelY , 840 , 501 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
+					if Errorlevel = 1 ; pixel not found
+					{
+							break
+					} ;mouseclick , left , %pixelX% , %pixelY%
+					*/
+					PixelSearch , pixelX , pixelY , 430 , 600 , 439  , 609 , 0xD9464A , 4 , fast RGB ; red path when unit selected
+					if Errorlevel = 0 ; pixel is found
+					{
+								;mouseclick , left , %pixelX% , %pixelY%
+								break
+					}
+				}
+				send {left up}{right}
+			}
+		return	
+			
+			
+return 
+			send 3
+	send {right 5}
+	
+/*
+;close right should not find red
+if ( checkpixel( checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC )) ; 
+{
+	MuseReliableClick(checkx, checky)
+} 
+
+ checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC (PixelRGB) ; 0xCC91AC (PixelBGR) relative 
+ 	1034 , 589 	Screen 
+ 1042 , 589 ;  client 
+ wintitle Roblox 
+ VarWin: 0x50a2a VarControl:
+ 
+
+;close top should not find red 
+if ( checkpixel( checkx := 919 , checky := 510 , checkRGB := 0xC3B7DF )) ; 
+{
+	MuseReliableClick(checkx, checky)
+} 
+
+ checkx := 919 , checky := 510 , checkRGB := 0xC3B7DF (PixelRGB) ; 0xDFB7C3 (PixelBGR) relative 
+ 	911 , 510 	Screen 
+ 919 , 510 ;  client 
+ wintitle Roblox 
+ VarWin: 0x50a2a VarControl:
+*/
+
+
+ 
+return
+
 loop, 2
 	{	
 		SetMouseDelay, 20
@@ -2038,7 +2300,7 @@ loop, 2
 ;sendinput {left down}
 	loop, 1000
 	{
-		sendinput 3
+		
 			tooltip, %a_index% ,0,0
 		; ( checkpixel( checkx := 437 , checky := 600 , checkRGB := 0xD9464A )) ; 
 		PixelSearch , pixelX , pixelY , 430 , 650 , 500  , 750 , 0xD9464A , 4 , fast RGB ; red path when unit selected
@@ -2148,6 +2410,7 @@ exitapp
 $!esc::
 $+esc::
 $#esc::
+endscript:
 SetCapsLockState, alwaysoff
 SetCapsLockState, off
 soundBeep , 2500, 125
