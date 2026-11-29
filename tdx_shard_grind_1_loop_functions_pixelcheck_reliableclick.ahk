@@ -174,7 +174,6 @@ inroblox(){
 	winactivate, ahk_exe RobloxPlayerBeta.exe
 	winwaitactive, ahk_exe RobloxPlayerBeta.exe
 	
-	rotatemap()
 	;gosub endscript
 	/*
 ;close right should not find red
