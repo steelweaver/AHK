@@ -174,6 +174,7 @@ inroblox(){
 	winactivate, ahk_exe RobloxPlayerBeta.exe
 	winwaitactive, ahk_exe RobloxPlayerBeta.exe
 	
+	rotatemap()
 	;gosub endscript
 	/*
 ;close right should not find red
@@ -310,6 +311,8 @@ if ( checkpixel( checkx := 1887 , checky := 475 , checkRGB := 0x2A160D )) ; gray
 if ( checkpixel( checkx := 753 , checky := 945 , checkRGB := 0x541313 )) ; grayed red VIP 
 {
 	send {esc} ; MuseReliableClick(checkx, checky)
+	msgbox , , , grayed red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+	
 } 
 
  
@@ -320,7 +323,7 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 	{
 		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		{
-			send {w down}{e down}
+			send e{w down}{e down}e
 			
 			if ( checkpixel( checkx := 861 , checky := 876 , checkRGB := 0x6A8C12 )) ; 
 			{
@@ -340,7 +343,10 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 			
 			if ( checkpixel( checkx := 862 , checky := 885 , checkRGB := 0x537208 )) ; ready
 			{
+				send e{s up}{w up}{e up}we
 				MuseReliableClick(checkx, checky)
+				send e{s up}{w up}{e up}we
+				send {esc}r{enter}
 			} 
 
 			PixelSearch , pixelX , pixelY , 860 ,  870  ,  869 , 879 , 0x627D1B , 2 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
@@ -354,7 +360,8 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 				break
 			} 
 
-			send {s up}{w up}{e up}w
+			send e{s up}{w up}{e up}we
+			msgbox , , ,  red VIP loop %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 		}
 		else
 			break
@@ -363,13 +370,13 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 	{
 		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		{
-			send {s down}{e down}
+			send e{s down}{e down}e
 			;mousemove,  863 , 875 ;  ready 
 			if ( checkpixel( checkx := 863 , checky := 875 , checkRGB := 0x627D1B )) ; ready
 			{
-				send {s up}{w up}{e up}w
+				send e{s up}{w up}{e up}we
 				MuseReliableClick(checkx, checky)
-				send {s up}{w up}{e up}w
+				send e{s up}{w up}{e up}we
 				send {esc}r{enter}
 				
 			}
@@ -394,7 +401,8 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 				break
 			} 
 
-			send {s up}{w up}{e up}w
+			send e{s up}{w up}{e up}we
+			msgbox , , ,  red VIP loop %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 		}
 		else
 			break
@@ -402,6 +410,9 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 	
 	;if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		send {esc}r{enter}
+									msgbox , , , sent {esc}r{enter}  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+						
+
 } 
 
 /*
@@ -1166,7 +1177,10 @@ checky = 161
 							if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 								return
 							if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
-								return	
+							{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+									return
+							}	
 		
 									testx = 41 
 									testy = 108 
@@ -1183,7 +1197,7 @@ if ( checkpixel( checkx := 975 , checky := 590 , checkRGB := 0x22D7FF )) ; disab
 	MuseReliableClick(checkx, checky)
 } 
  
-if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; close speed control
+ if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; close speed control
 {
 	MuseReliableClick(checkx, checky)
 } 
@@ -1230,7 +1244,10 @@ if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; clos
 							if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 								return
 							if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
-								return
+							{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+									return
+							}
 randnum := 1
 							Random, randnum, %randB% , %randB%
 							send %randnum%
@@ -1263,7 +1280,10 @@ randnum := 1
 							if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 								return
 							if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
-								return
+							{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+									return
+							}
 								
 							randnum := 1
 							Random, randnum, %randC% , %randC%
@@ -1304,15 +1324,20 @@ randnum := 1
 								if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 									return
 								if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
+								{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 									return
+								}
 
 								if ( checkpixel( checkx := 230 , checky := 468 , checkRGB := 0xB2FC00 )) { ; inventory backpack						
 									break
 								}
 									
-								if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) { ; red VIP
-									break
-								}					
+								if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 ))  ; red VIP
+								{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+									return
+								}
 
 								;msgbox , %randX% , %randy%
 								; bottom path x-5  upgrade available  relative 301 , 803 ;, Pcolor 0x0D0D0D PixelRGB 0x0D0D0D  
@@ -1403,7 +1428,11 @@ if ( checkpixel( checkx := 193 , checky := 595 , checkRGB := 0x809D3F )) ; use p
 								if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 									return
 								if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
+								{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 									return
+								}
+								
 								loop,1
 								{
 									send {ctrl down}
@@ -1439,7 +1468,10 @@ if ( checkpixel( checkx := 193 , checky := 595 , checkRGB := 0x809D3F )) ; use p
 							if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
 								return
 							if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
-								return
+							{
+									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+									return
+							}
 								
 								
 randnum := 1
@@ -2220,21 +2252,22 @@ loop, 2
 	
 			tooltip, %a_index% ,0,0
 		; (( checkpixel( checkx := 1042 , checky := 589 , checkRGB := 0xAC90CC )) ; ;close right should not find red
-		PixelSearch , pixelX , pixelY , 840 , 501 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
+		PixelSearch , pixelX , pixelY , 840 , 201 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
 			if Errorlevel = 0 ; pixel is found
 			{
 				;msgbox , , , checking for close right should not find red %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 			
 				
-				Loop, 100
+				Loop, 50
 				{
 					send {left}
-					/*PixelSearch , pixelX , pixelY , 840 , 501 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
+					;PixelSearch , pixelX , pixelY , 840 , 501 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
+					PixelSearch , pixelX , pixelY , 840 , 201 , 1839  , 509 , 0xAC90CC , 10 , fast RGB ; ;close right should not find red
 					if Errorlevel = 1 ; pixel not found
 					{
 							break
 					} ;mouseclick , left , %pixelX% , %pixelY%
-					*/
+					
 					PixelSearch , pixelX , pixelY , 430 , 600 , 439  , 609 , 0xD9464A , 4 , fast RGB ; red path when unit selected
 					if Errorlevel = 0 ; pixel is found
 					{
