@@ -25,7 +25,8 @@ Loop, 254 {
 sleep 1000
 
 start()
-fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+fileappend ,  %TimeString%  a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 reload
 
 exitapp
@@ -101,7 +102,8 @@ MuseReliableClick( %pixelX% , %pixelY%)
 				sleep 100
 			}
 		}
-		fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+		FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+		fileappend ,  %TimeString%  a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 		reload
 	}
 
@@ -116,12 +118,14 @@ MuseReliableClick( %pixelX% , %pixelY%)
 	SetTitleMatchMode, 2
 	SetTitleMatchMode, 2
 	SetDefaultMouseSpeed , 0
-	fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend ,  %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 
 	coordmode, mouse, relative
 	coordmode, pixel, relative
 	coordmode, tooltip, relative
-fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend ,  %TimeString%  a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 
 	winmove, ahk_class AU3Reveal, , %Width%  , %Height% , , 
 
@@ -146,7 +150,8 @@ fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 	
 	WinGetTitle, wintitle , A
 	WinGetPos, X, Y, Width, Height, ahk_exe RobloxPlayerBeta.exe
-	fileappend , ahk_exe RobloxPlayerBeta.exe Width %Width% Height %Height%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend ,  %TimeString%  ahk_exe RobloxPlayerBeta.exe Width %Width% Height %Height%`n , %a_scriptdir%\checkcolor.log
 
 	WinGet, ismax, minmax, %wintitle% ahk_exe RobloxPlayerBeta.exe
 
@@ -158,12 +163,13 @@ fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 	if (ismax <> 1) 
 		reload
 	*/
-	
-	fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend ,   %TimeString%  %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 
 	ifwinnotactive , ahk_exe RobloxPlayerBeta.exe
 	{
-		fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+		FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+		fileappend ,  %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 		reload
 	}
 }
@@ -174,7 +180,9 @@ inroblox(){
 	winactivate, ahk_exe RobloxPlayerBeta.exe
 	winwaitactive, ahk_exe RobloxPlayerBeta.exe
 	
-	rotatemap()
+	if (quickcheckpixel(1824 , 606, 0x153400))  ; in battle
+		rotatemap()
+
 	;gosub endscript
 	/*
 ;close right should not find red
@@ -285,14 +293,13 @@ if ( checkpixel( checkx := 588 , checky := 56 , checkRGB := 0xEDEEF1 )) ;
 	
 if ( checkpixel( checkx := 231 , checky := 448 , checkRGB := 0x5A7F00 )) ; grayed inventory backpack
 {
-
-if ( checkpixel( checkx := 807 , checky := 433 , checkRGB := 0xFFD200 )) ; banned tower banner
-{
-	if ( checkpixel( checkx := 1100 , checky := 433 , checkRGB := 0xFFD200 )) ; banned tower banner
+	if ( checkpixel( checkx := 807 , checky := 433 , checkRGB := 0xFFD200 )) ; banned tower banner
 	{
-		MuseReliableClick(889 , 595) ; banned tower
+		if ( checkpixel( checkx := 1100 , checky := 433 , checkRGB := 0xFFD200 )) ; banned tower banner
+		{
+			MuseReliableClick(889 , 595) ; banned tower
+		} 
 	} 
-} 
 	send {esc}
 } 
 
@@ -300,7 +307,6 @@ if ( checkpixel( checkx := 1879 , checky := 449 , checkRGB := 0x243300 )) ; deep
 {
 	send {esc}
 } 
-
 
 if ( checkpixel( checkx := 1887 , checky := 475 , checkRGB := 0x2A160D )) ; grayed speed control
 {
@@ -311,66 +317,27 @@ if ( checkpixel( checkx := 1887 , checky := 475 , checkRGB := 0x2A160D )) ; gray
 if ( checkpixel( checkx := 753 , checky := 945 , checkRGB := 0x541313 )) ; grayed red VIP 
 {
 	send {esc} ; MuseReliableClick(checkx, checky)
-	msgbox , , , grayed red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
-	
 } 
 
  
 if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 {
+	send {esc}r{enter}
+	msgbox , , , RESPAWN red VIP loop %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 3
+		
 	mousemove,  862 , 885 ;  ready 
-	loop, 5
+	
+	loop, 15
 	{
 		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		{
-			send e{w down}{e down}e
 			
-			if ( checkpixel( checkx := 861 , checky := 876 , checkRGB := 0x6A8C12 )) ; 
-			{
-				MuseReliableClick(checkx, checky)
-			} 
- 
-			if ( checkpixel( checkx := 863 , checky := 875 , checkRGB := 0x627D1B )) ; 
-			{
-				MuseReliableClick(checkx, checky)
-			}
-
-			PixelSearch , pixelX , pixelY , 860 ,  870  ,  869 , 879 , 0x6A8C12 , 2 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
-			if Errorlevel = 0 ; pixel is found
-			{
-				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
-			}
-			
-			if ( checkpixel( checkx := 862 , checky := 885 , checkRGB := 0x537208 )) ; ready
-			{
-				send e{s up}{w up}{e up}we
-				MuseReliableClick(checkx, checky)
-				send e{s up}{w up}{e up}we
-				send {esc}r{enter}
-			} 
-
-			PixelSearch , pixelX , pixelY , 860 ,  870  ,  869 , 879 , 0x627D1B , 2 , fast RGB ; relative 693 , 262 ; , Pcolor 0x779F0C PixelRGB 0x0C9F77 
-			if Errorlevel = 0 ; pixel is found
-			{
-				MuseReliableClick( pixelX , pixelY ) ; mouseclick , left , %pixelX% , %pixelY%
-			}
-			
-			if ( checkpixel( checkx := 872 , checky := 896 , checkRGB := 0xCAFEA6 )) ; 
-			{
-				break
-			} 
-
-			send e{s up}{w up}{e up}we
-			msgbox , , ,  red VIP loop %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
-		}
-		else
-			break
-	}
-	loop, 10
-	{
-		if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
-		{
-			send e{s down}{e down}e
+			if (A_Index >= 10)
+				send {s down}
+			else
+				send {w down}
+				
+			send e
 			;mousemove,  863 , 875 ;  ready 
 			if ( checkpixel( checkx := 863 , checky := 875 , checkRGB := 0x627D1B )) ; ready
 			{
@@ -407,12 +374,10 @@ if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red V
 		else
 			break
 	}
-	
+
 	;if ( checkpixel( checkx := 755 , checky := 941 , checkRGB := 0xA82626 )) ; red VIP
 		send {esc}r{enter}
-									msgbox , , , sent {esc}r{enter}  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
-						
-
+		msgbox , , , sent {esc}r{enter}  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 } 
 
 /*
@@ -584,25 +549,27 @@ if ( checkpixel( checkx := 426 , checky := 65 , checkRGB := 0x5A7F00 )) ; grayed
 		{
 			MuseReliableClick(checkx, checky)
 		}
-		*/ 
+		
 
-if ( checkpixel( checkx := 1202 , checky := 301 , checkRGB := 0xAD00EF )) ; 
+if ( checkpixel( checkx := 1202 , checky := 301 , checkRGB := 0xAD00EF )) ; halloween
 {
 	checky := 301 + 50
 	MuseReliableClick(checkx, checky)
 } 
-
+*/ 
  
-mousemove,  1088 ,  481
-		if ( checkpixel( checkx := 1088 , checky := 481 , checkRGB := 0xFFFF20 )) ; events
+		/*
+		mousemove,  1088 ,  481
+		if ( checkpixel( checkx := 1088 , checky := 481 , checkRGB := 0xFFFF20 )) ; halloween 
 		{
 			MuseReliableClick(checkx, checky)
 		} 
 		
-		if ( checkpixel( checkx :=  1088, checky := 481 , checkRGB := 0xFFFF20 )) ; events
+		if ( checkpixel( checkx :=  1088, checky := 481 , checkRGB := 0xFFFF20 )) ; halloween
 		{
 			MuseReliableClick(checkx, checky)
 		} 
+		*/
 		
 	PixelSearch , pixelX , pixelY , 1080 ,  480  ,  1090 , 490 , 0xFFFF20 , 0 , fast RGB ; events
 	if Errorlevel = 0 ; pixel is found
@@ -865,7 +832,8 @@ PixelSearch , pixelX , pixelY , 1070 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fas
 			{
 				mousemove,   %pixelx% , %pixely%
 				PixelGetColor , Pcolor ,%pixelx% , %pixely% , RGB ;
-				fileappend , pixelx %pixelx% pixely %pixely% Pcolor %Pcolor%`n , %a_scriptdir%\checkcolor.log
+				FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+				fileappend ,  %TimeString%  pixelx %pixelx% pixely %pixely% Pcolor %Pcolor%`n , %a_scriptdir%\checkcolor.log
 
 			;msgbox , , , found  end of battle popup %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 	
@@ -909,7 +877,8 @@ PixelSearch , pixelX , pixelY , 1070 , 688   ,  1079 , 670  , 0x49EA00 , 1 , fas
 
 			
 send {esc}
-fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+fileappend ,  %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 reload
 
 if ( checkpixel( checkx := 655 , checky := 217 , checkRGB := 0xF35F4F ))  ; TDX game red X
@@ -931,7 +900,8 @@ if ( checkpixel( checkx := 655 , checky := 217 , checkRGB := 0xF35F4F ))  ; TDX 
 }
 
 sleep 20
-fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+fileappend , %TimeString%  a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 reload
 
 
@@ -958,11 +928,13 @@ charposy := 549
 ;MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
 ;MouseClickDrag, Right, 975, 249, 975, 549, 3 ;overhead view
 
+if (quickcheckpixel(1824 , 606, 0x153400))  ; in battle
+{
 	loop, 2
 	{	
 		SetMouseDelay, 20
 		if WinActive("ahk_exe RobloxPlayerBeta.exe")
-			MouseClickDrag, Right, %charposx%, 249, %charposx%, 549, 2 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+			MouseClickDrag, Right, %charposx%, 249, %charposx%, 549, 2 ;overhead view 
 		if WinActive("ahk_exe RobloxPlayerBeta.exe") 
 			send {Wheeldown 15} ;max zoom out 
 		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
@@ -971,19 +943,19 @@ charposy := 549
 			;send {Wheelup 10} ; specific zoom in
 	}
 
-loop, 1
-{
-PixelSearch , pixelX , pixelY , 420 , 640 , 510  , 760 , 0xD9464A , 15 , fast RGB ; red path when unit selected
-	if Errorlevel = 1 ; pixel not found
+	loop, 1
 	{
-	mousemove, %charposx% ,  %charposy%
-				rotatemap()
-		mousemove, %charposx% ,  %charposy%
-	}
-	else
-		break
-}	
-
+	PixelSearch , pixelX , pixelY , 420 , 640 , 510  , 760 , 0xD9464A , 15 , fast RGB ; red path when unit selected
+		if Errorlevel = 1 ; pixel not found
+		{
+			mousemove, %charposx% ,  %charposy%
+			rotatemap()
+			mousemove, %charposx% ,  %charposy%
+		}
+		else
+			break
+	}	
+}
 mousemove, %charposx% ,  %charposy%
 
 ;msgbox ,,, %A_ThisFunc% %a_linenumber% %clipboard% ,1 
@@ -1068,7 +1040,8 @@ checky = 161
 			
 			if not WinActive("ahk_exe RobloxPlayerBeta.exe")
 			{
-				fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+				FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+				fileappend , %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 				reload
 			}
 
@@ -1121,33 +1094,36 @@ checky = 161
 					{
 
 /*
-	loop, 1
-	{	
-		
-		;SetMouseDelay, 50
-		;MuseReliableClick(1000, 500, button:="right", count:=1, speed:=0, downOrUp:="down", relative:="", hold:=80, wiggle:=false, debug:=false) 		 ;overhead view
-		send {Wheeldown 5} ;max zoom out 
-		;MuseReliableClick(1000, 800, button:="right", count:=0, speed:=0, downOrUp:="down", relative:="", hold:=80, wiggle:=false, debug:=false) ;overhead view
-		send {Wheeldown 5} ;max zoom out 
-		;MuseReliableClick(1000, 800, button:="right", count:=1, speed:=0, downOrUp:="up", relative:="", hold:=80, wiggle:=false, debug:=false) ;overhead view
-		send {Wheeldown 5} ;max zoom out 
-		MouseClickDrag, Right, 1000, 500, 1000, 800, 0 ;overhead view
-		send {Wheeldown 5} ;max zoom out 
-		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
-			;send {Wheeldown 30} ;max zoom out 
-		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
-			;send {Wheelup 10} ; specific zoom in
-	}
+							if (quickcheckpixel(1824 , 606, 0x153400))  ; in battle
+							{
+								loop, 1
+								{	
+									
+									;SetMouseDelay, 50
+									;MuseReliableClick(1000, 500, button:="right", count:=1, speed:=0, downOrUp:="down", relative:="", hold:=80, wiggle:=false, debug:=false) ;overhead view
+									send {Wheeldown 5} ;max zoom out 
+									;MuseReliableClick(1000, 800, button:="right", count:=0, speed:=0, downOrUp:="down", relative:="", hold:=80, wiggle:=false, debug:=false) ;overhead view
+									send {Wheeldown 5} ;max zoom out 
+									;MuseReliableClick(1000, 800, button:="right", count:=1, speed:=0, downOrUp:="up", relative:="", hold:=80, wiggle:=false, debug:=false) ;overhead view
+									send {Wheeldown 5} ;max zoom out 
+									MouseClickDrag, Right, 1000, 500, 1000, 800, 0 ;overhead view
+									send {Wheeldown 5} ;max zoom out 
+									;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
+										;send {Wheeldown 30} ;max zoom out 
+									;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
+										;send {Wheelup 10} ; specific zoom in
+								}
+							}
 */
 
 /*
-							;top path max  301 , 634 ;, Pcolor 0x717171 PixelRGB 0x717171  
- 
-							;send 1{click %mousemaxX% , %charposY% left 2}{click 306 , 746 left 5}{click 215 , 689 left 1}v; {click 306 , 638 left 1}
-							;send q{click %mousemaxX% , %charposY% left 2}{click 215 , 689 left 1} ; {click 306 , 746 left 2}{click 306 , 638 left 1}c
-							
-							;send 1{click %charposx% , %charposY% left 2}{click 306 , 746 left 5}{click 215 , 689 left 1}v ; {click 306 , 638 left 1}
-							;send q{click %charposx% , %charposY% left 2}{click 215 , 689 left 1} ; {click 306 , 746 left 2}{click 306 , 638 left 1}c
+								;top path max  301 , 634 ;, Pcolor 0x717171 PixelRGB 0x717171  
+	 
+								;send 1{click %mousemaxX% , %charposY% left 2}{click 306 , 746 left 5}{click 215 , 689 left 1}v; {click 306 , 638 left 1}
+								;send q{click %mousemaxX% , %charposY% left 2}{click 215 , 689 left 1} ; {click 306 , 746 left 2}{click 306 , 638 left 1}c
+								
+								;send 1{click %charposx% , %charposY% left 2}{click 306 , 746 left 5}{click 215 , 689 left 1}v ; {click 306 , 638 left 1}
+								;send q{click %charposx% , %charposY% left 2}{click 215 , 689 left 1} ; {click 306 , 746 left 2}{click 306 , 638 left 1}c
 */
 /*
 								send 1{click %ShardX% , %ShardY% left 2}{click 305 , 652 left 5}{click 215 , 689 left 1} ; {click 306 , 638 left 1}
@@ -1165,22 +1141,22 @@ checky = 161
 								if (checkpixel(checkx, checky, checkcolor) = true) ; top path x-2 upgrade available
 										send {click %checkx% , %checkx% left 1}							
 */
-							mousemove, %charposx% , %charposy%
+								mousemove, %charposx% , %charposy%
 
 								charposminX := charposx - 100 ; 476 ;600; 400 ; 500
 								charposminY := charposy - 40  ; 300
 								charposmaxX := charposx + 10 ; 1700 ; 1000 ; 1500 
 								charposmaxY := charposy + 70 ; 800 ; 900
 
-							if (quickcheckpixel(41 , 108, 0xF7F7F8)) ; home button ; if ( checkpixel( checkx := 41 , checky := 108 , checkRGB := 0xF7F7F8 ))  ; home button 
-								return
-							if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
-								return
-							if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
-							{
-									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+								if (quickcheckpixel(41 , 108, 0xF7F7F8)) ; home button ; if ( checkpixel( checkx := 41 , checky := 108 , checkRGB := 0xF7F7F8 ))  ; home button 
 									return
-							}	
+								if (quickcheckpixel(230 , 468, 0xB2FC00)) ; inventory backpack
+									return
+								if (quickcheckpixel(755 , 941, 0xA82626)) ; red VIP
+								{
+										msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
+										return
+								}	
 		
 									testx = 41 
 									testy = 108 
@@ -1190,17 +1166,17 @@ checky = 161
 										msgbox ,,, %A_ThisFunc% %a_linenumber% found home button testx = 41 testy = 108 testcolor = 0xF7F7F8 ,1
 										return
 									}
-if ( checkpixel( checkx := 975 , checky := 590 , checkRGB := 0x22D7FF )) ; disable slow speed
-{
-	checkx := 975 
-	checky := 644
-	MuseReliableClick(checkx, checky)
-} 
+									if ( checkpixel( checkx := 975 , checky := 590 , checkRGB := 0x22D7FF )) ; disable slow speed
+									{
+										checkx := 975 
+										checky := 644
+										MuseReliableClick(checkx, checky)
+									} 
  
- if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; close speed control
-{
-	MuseReliableClick(checkx, checky)
-} 
+									if ( checkpixel( checkx := 1210 , checky := 377 , checkRGB := 0xA1D500 )) ; close speed control
+									{
+										MuseReliableClick(checkx, checky)
+									} 
 
  
 								/*
@@ -1248,7 +1224,7 @@ if ( checkpixel( checkx := 975 , checky := 590 , checkRGB := 0x22D7FF )) ; disab
 									msgbox , , , red VIP  %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixelY% checkRGB -%checkRGB%- , 1 
 									return
 							}
-randnum := 1
+							randnum := 1
 							Random, randnum, %randB% , %randB%
 							send %randnum%
 							loop, 3
@@ -1257,7 +1233,7 @@ randnum := 1
 								Random, randX, %charposminX% , %charposmaxX%
 								Random, randY, %charposminY% , %charposmaxY%
 								MuseReliableClick(randX, randY, button:="Left", count:=1, speed:=0, downOrUp:="", relative:="", hold:=20, wiggle:=false, debug:=false) ; MuseReliableClick(randx , randy)
-								;sendinput {ctrl down}{click 2}eeer{click 2} ; rrerre ; eer ; rre
+								;sendinput {ctrl down}{click 2}eeer{click 2} ;  ; eer ; rre
 								Random, randX, %charposminX% , %charposmaxX%
 								Random, randY, %charposminY% , %charposmaxY%
 							}
@@ -1785,7 +1761,8 @@ checkpixel(checkx , checky, checkcolor){
 
 checksleep :=  a_index * 100
 
-fileappend , %checkx% %checky% %checkcolor%`n , %a_scriptdir%\checkcolor.log
+FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+fileappend , %TimeString%  %checkx% %checky% %checkcolor%`n , %a_scriptdir%\checkcolor.log
 
 	minX := checkx - 1
 	minY := checky - 1
@@ -2011,7 +1988,8 @@ msgbox , , , %A_ThisFunc% %a_linenumber% %a_index% pixelX %pixelX% pixelY %pixel
 			sleep 100
 		}
 	}
-	fileappend , a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend , %TimeString% a_linenumber %a_linenumber%`n , %a_scriptdir%\checkcolor.log
 	reload
 
 
@@ -2054,7 +2032,8 @@ MuseReliableClick(x, y, button:="Left", count:=1, speed:=0, downOrUp:="", relati
     }
 
 	clipboard = click x %x% y %y%
-	fileappend , click x %x% y %y%`n , %a_scriptdir%\checkcolor.log
+	FormatTime , TimeString , %a_now% , yyyy-MM-dd_HH'h'mm'm'ss's'
+	fileappend , %TimeString% click x %x% y %y%`n , %a_scriptdir%\checkcolor.log
 
     if (count < 1)
         count := 1
@@ -2225,17 +2204,20 @@ MuseReliableClick(x, y, button:="Left", count:=1, speed:=0, downOrUp:="", relati
 
 
 rotatemap(){
-	
+
+
 	mousemove, 500, 1000
 	send q
 	mousemove, 300, 300
 	send q	
 	
-loop, 2
+if (quickcheckpixel(1249 , 991, 0xAEFA00))  ; in battle
+{	
+	loop, 2
 	{	
 		SetMouseDelay, 20
 		if WinActive("ahk_exe RobloxPlayerBeta.exe")
-			MouseClickDrag, Right, 1601, 249, 1601 , 549, 2 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+			MouseClickDrag, Right, 1601, 249, 1601 , 549, 2 ;overhead view 
 		if WinActive("ahk_exe RobloxPlayerBeta.exe") 
 			send {Wheeldown 15} ;max zoom out 
 		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
@@ -2243,6 +2225,7 @@ loop, 2
 		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
 			;send {Wheelup 10} ; specific zoom in
 	}
+}
 	
 	mousemove, 500, 1000
 	send q
@@ -2315,11 +2298,13 @@ if ( checkpixel( checkx := 919 , checky := 510 , checkRGB := 0xC3B7DF )) ;
  
 return
 
-loop, 2
+if (quickcheckpixel(1249 , 991, 0xAEFA00))  ; in battle
+{
+	loop, 2
 	{	
 		SetMouseDelay, 20
 		if WinActive("ahk_exe RobloxPlayerBeta.exe")
-			MouseClickDrag, Right, 1601, 249, 1601 , 549, 2 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+			MouseClickDrag, Right, 1601, 249, 1601 , 549, 2 ;overhead view 
 		if WinActive("ahk_exe RobloxPlayerBeta.exe") 
 			send {Wheeldown 15} ;max zoom out 
 		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
@@ -2327,6 +2312,7 @@ loop, 2
 		;if WinActive("ahk_exe RobloxPlayerBeta.exe") 
 			;send {Wheelup 10} ; specific zoom in
 	}
+}
 	send 3
 	send {right 5}
 ;sendinput {left down}
@@ -2376,12 +2362,12 @@ loop, 2
 			}
 			*/
 			
-			;MouseClickDrag, Right, 1600, 500,1601, 501, 5 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+			;MouseClickDrag, Right, 1600, 500,1601, 501, 5 ;overhead view 
 			send {left}
 	}
 	
 ;send {left up}
-;MouseClickDrag, Right, 1601, 501,1600, 500, 5 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+;MouseClickDrag, Right, 1601, 501,1600, 500, 5 ;overhead view 
 send {right 6}
 
 	loop, 200
@@ -2427,7 +2413,7 @@ send {right 6}
 			
 			*/
 			
-			;MouseClickDrag, Right, 1600, 500,1601, 501, 5 ;overhead view ; MouseClickDrag, Right, 1000, 500, 1000, 800, 3 ;overhead view
+			;MouseClickDrag, Right, 1600, 500,1601, 501, 5 ;overhead view 
 			sendinput {left}
 	}
 
